@@ -1,4 +1,4 @@
-import React, { useContext, useEffect } from 'react';
+import { useContext, useEffect } from 'react';
 import { AppContext } from '../context/AppContext';
 import html2pdf from 'html2pdf.js';
 import * as XLSX from 'xlsx-js-style';

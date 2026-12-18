@@ -1,8 +1,25 @@
-import React, { useContext, useMemo, useEffect } from 'react';
+import { useContext, useMemo, useEffect } from 'react';
 import { AppContext } from '../context/AppContext';
 import { 
   BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer 
 } from 'recharts';
+
+// Personaliza o balão que aparece ao passar o mouse no gráfico
+function CustomTooltip({ active, payload, label, formatBRL }) {
+  if (active && payload && payload.length) {
+    return (
+      <div style={{ background: '#fff', padding: '10px', border: '1px solid #ccc', borderRadius: '8px' }}>
+        <p style={{ margin: '0 0 8px 0', fontWeight: 'bold' }}>{label}</p>
+        {payload.map((entry, index) => (
+          <p key={index} style={{ margin: 0, color: entry.color, fontWeight: 'bold' }}>
+            {entry.name}: {formatBRL(entry.value)}
+          </p>
+        ))}
+      </div>
+    );
+  }
+  return null;
+}
 
 export default function Painel() {
   useEffect(() => {
@@ -10,7 +27,10 @@ export default function Painel() {
   }, []);
   
   const { caixa, historico, formatBRL } = useContext(AppContext);
-  const todasTransacoes = [...historico, ...caixa.transacoes];
+  const todasTransacoes = useMemo(
+    () => [...historico, ...caixa.transacoes],
+    [historico, caixa.transacoes]
+  );
 
   let receitas = 0;
   let despesas = 0;
@@ -39,23 +59,6 @@ export default function Painel() {
       return new Date(y1, m1 - 1, d1) - new Date(y2, m2 - 1, d2);
     });
   }, [todasTransacoes]);
-
-  // Personaliza o balão que aparece ao passar o mouse no gráfico
-  const CustomTooltip = ({ active, payload, label }) => {
-    if (active && payload && payload.length) {
-      return (
-        <div style={{ background: '#fff', padding: '10px', border: '1px solid #ccc', borderRadius: '8px' }}>
-          <p style={{ margin: '0 0 8px 0', fontWeight: 'bold' }}>{label}</p>
-          {payload.map((entry, index) => (
-            <p key={index} style={{ margin: 0, color: entry.color, fontWeight: 'bold' }}>
-              {entry.name}: {formatBRL(entry.value)}
-            </p>
-          ))}
-        </div>
-      );
-    }
-    return null;
-  };
 
   return (
     <>
@@ -91,7 +94,7 @@ export default function Painel() {
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#ccc" />
                 <XAxis dataKey="data" tick={{ fill: '#666' }} axisLine={false} tickLine={false} />
                 <YAxis tick={{ fill: '#666' }} axisLine={false} tickLine={false} tickFormatter={(value) => `R$ ${value}`} />
-                <Tooltip content={<CustomTooltip />} />
+                <Tooltip content={<CustomTooltip formatBRL={formatBRL} />} />
                 <Legend iconType="circle" wrapperStyle={{ paddingTop: '20px' }} />
                 
                 <Bar dataKey="Receitas" fill="#2E7D32" radius={[4, 4, 0, 0]} barSize={40} />
