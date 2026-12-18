@@ -6,6 +6,12 @@
   </p>
 
   <p>
+    <a href="https://hortifruti-cashflow.vercel.app" target="_blank">
+      <img src="https://img.shields.io/badge/Demo_ao_Vivo-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Acessar Demo ao Vivo" />
+    </a>
+  </p>
+
+  <p>
     <img src="https://img.shields.io/badge/React-19.2-61DAFB?style=flat-square&logo=react&logoColor=black" alt="React 19" />
     <img src="https://img.shields.io/badge/Vite-8.0-646CFF?style=flat-square&logo=vite&logoColor=white" alt="Vite 8" />
     <img src="https://img.shields.io/badge/React_Router-7.16-CA4245?style=flat-square&logo=reactrouter&logoColor=white" alt="React Router DOM" />
@@ -113,6 +119,7 @@ hortifruti-cashflow/
 
 Desenvolvido por **Alessandro Moreira**
 
+- **Demo ao Vivo:** [hortifruti-cashflow.vercel.app](https://hortifruti-cashflow.vercel.app)
 - **Portfólio:** [alessandromoreira19.vercel.app](https://alessandromoreira19.vercel.app)
 - **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/hortifruti-cashflow](https://alessandromoreira19.vercel.app/projetos/hortifruti-cashflow)
 - **GitHub:** [@AlessandroMoreira19](https://github.com/AlessandroMoreira19)
