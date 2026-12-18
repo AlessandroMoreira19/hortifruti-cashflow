@@ -114,5 +114,5 @@ hortifruti-cashflow/
 Desenvolvido por **Alessandro Moreira**
 
 - **Portfólio:** [alessandromoreira19.vercel.app](https://alessandromoreira19.vercel.app)
-- **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/hortifruti-front-end](https://alessandromoreira19.vercel.app/projetos/hortifruti-front-end)
+- **Página do Projeto:** [alessandromoreira19.vercel.app/projetos/hortifruti-cashflow](https://alessandromoreira19.vercel.app/projetos/hortifruti-cashflow)
 - **GitHub:** [@AlessandroMoreira19](https://github.com/AlessandroMoreira19)
